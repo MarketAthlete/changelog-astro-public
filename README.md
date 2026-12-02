@@ -38,8 +38,8 @@ commit. It never force-pushes, and `main` carries a deletion-only rule.
 | this `README.md`, `LICENSE`, `LICENSE-CONTENT` | the first commit, and after that by pull request; the automatic copy never touches them |
 | everything else (the pages, `assets/`, `arrival/`, `.nojekyll`) | the automatic copy only; never edited here |
 
-The pages set no cookies, run no analytics and load nothing from another site. They ask search engines not to list
-them until Erkan says otherwise.
+The pages set no cookies, run no analytics and load nothing from another site. Search engines may list them, as they
+may the house, until Erkan says otherwise.
 
 ## <img src="assets/icons/git-pull-request.svg" width="24" height="24" alt=""> Suggest a change
 
