@@ -1,0 +1,132 @@
+/* The look of Erkan's AstroLog for the arrival kit: the house's own materials. Chalk on iron by night,
+   graphite on steel by morning, lit by a vermilion flame. The six tone values are the house's
+   (marketathlete.github.io, src/data/site.ts `tone`): primary #d63c1a, deep #4f170b, mid #a32e14,
+   tint #feece7, on-dark #ff7752, on-dark-soft #ffb399. Load after arrival.css, before the site's own CSS.
+
+   The two schemes carry the names the house gives them, for the two sessions on Erkan's own channel:
+   Asia (night, the first scheme for everyone) and New York (morning). Modes are set on attribute
+   selectors, so a card in the welcome guide can preview a scheme by carrying data-theme itself.
+   --primary, --mid and --pilot are this home's own tokens. Measured: text is at least 7:1 on its
+   ground in both schemes, notes and links at least 4.5:1.
+
+   The pilot light (--pilot) is the cyan of Erkan's own mark. It is used small and only as light: the
+   focus ring and the "You are here" mark. Never a ground, a panel or a headline. */
+
+:root,
+[data-theme="asia"] {
+  --background: #15120f; /* iron */
+  --foreground: #efe9df; /* chalk, 15.5:1 */
+  --heading: #efe9df;
+  --muted: #bfbab1; /* 9.7:1 */
+  --surface: #201b17;
+  --surface-muted: #2a2420;
+  --border: #413d39;
+  --accent: #ff7752; /* the flame, 7.1:1 on iron */
+  --accent-strong: #ffb399;
+  --on-accent: #15120f;
+  --primary: #d63c1a;
+  --mid: #a32e14;
+  --pilot: #3bc0df;
+  --scrim: rgba(21, 18, 15, 0.7);
+  --arr-backdrop: rgba(10, 8, 7, 0.72);
+  color-scheme: dark;
+}
+
+[data-theme="newyork"] {
+  --background: #e7eaec; /* steel */
+  --foreground: #1a1d20; /* graphite, 14.0:1 */
+  --heading: #1a1d20;
+  --muted: #434649; /* 7.9:1 */
+  --surface: #f5f6f7;
+  --surface-muted: #dcdfe1;
+  --border: #c2c5c7;
+  --accent: #a32e14; /* the flame by day, 5.9:1 on steel */
+  --accent-strong: #4f170b;
+  --on-accent: #ffffff;
+  --primary: #d63c1a;
+  --mid: #a32e14;
+  --pilot: #0b6f87;
+  --scrim: rgba(231, 234, 236, 0.78);
+  --arr-backdrop: rgba(26, 29, 32, 0.4);
+  color-scheme: light;
+}
+
+/* Shared by both schemes. One family, served from these pages: Archivo, with width as its voice.
+   Headings are set wide, as Erkan's own wordmark is; labels and file names run narrow, the way a
+   scoreboard is set. There is no monospace face here: --font-mono is the same family, narrowed below. */
+:root,
+[data-theme] {
+  --font-heading: "Archivo Variable", "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Archivo Variable", "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Archivo Variable", "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --heading-settings: "wdth" 125, "wght" 800;
+  --body-leading: 1.6;
+  --perf: var(--border);
+  /* The strip on a scheme's card in the welcome guide: the ground of that scheme, with one line of flame. */
+  --ink: linear-gradient(90deg, var(--accent) 0 28%, transparent 28%) 0 100% / 100% 3px no-repeat, var(--surface-muted);
+}
+h1,
+h2,
+h3 {
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+code,
+kbd,
+pre {
+  font-stretch: 80%;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── shape: corners are 3px or none. No shadows on iron, no blur behind anything. ────────────── */
+:root {
+  --arr-radius: 3px;
+  --arr-lift: none;
+}
+.arr-card-ink {
+  background-size: auto;
+}
+/* A window opens over a plain dark scrim. The page behind it is not blurred. */
+.arr-dialog::backdrop {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ── a hairline where the kit draws a rule ────────────────────────────────────────────────── */
+.arr-rule {
+  height: 1px;
+  background: var(--border);
+}
+.arr-people:not(.arr-people-compact),
+.arr-latest {
+  border: 1px solid var(--border);
+  border-radius: var(--arr-radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+.arr-people:not(.arr-people-compact) > li + li,
+.arr-latest > li + li {
+  border-top: 1px solid var(--border);
+}
+.arr-latest a:hover {
+  background: var(--surface-muted);
+}
+
+/* ── the current page in the menu: a line of flame under its name ─────────────────────────── */
+:root:not([data-contrast="more"]) .arr-nav-a[aria-current="page"],
+:root:not([data-contrast="more"]) .arr-nav-a.is-current {
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+/* "You are here" on the map is the pilot light, as on the house's plan. */
+.arr-map-card.is-here {
+  box-shadow: inset 0 0 0 2px var(--pilot);
+}
+
+/* ── focus is the pilot light, on everything the kit draws ────────────────────────────────── */
+:is(.arr-chip, .arr-swatch, .arr-x, .arr-btn, .arr-link, .arr-nav-a, .arr-nav-row, .arr-foot-a, .arr-menu-news, .arr-map-card, .arr-input, .arr-strip-btn):focus-visible,
+.arr-opt:has(:focus-visible),
+.arr-switch > :focus-visible + .arr-switch-track {
+  outline-color: var(--pilot);
+}
