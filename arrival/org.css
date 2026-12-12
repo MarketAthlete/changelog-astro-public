@@ -84,6 +84,9 @@ pre {
 :root {
   --arr-radius: 3px;
   --arr-lift: none;
+  /* A person's tile is a square with square corners, the way the plan draws a room. Never a disc: a circle
+     would cut the tip off the tick in Erkan's mark. */
+  --arr-avatar-radius: 0;
 }
 .arr-card-ink {
   background-size: auto;

@@ -22,9 +22,30 @@
   // Shades of the house's vermilion: the guide's progress mark, one per step.
   var FLAME = ["#d63c1a", "#a32e14", "#ff7752", "#ffb399", "#bc3517", "#ff9576", "#ea5a36", "#792210"];
 
-  // Anyone without a GitHub picture gets the house's own small mark: a wall, a door standing open
-  // and the pilot light. No initials are guessed from a name.
-  function doorAvatar() {
+  // Erkan's mark, on its black square: the same drawing as the house's public/assets/erkan/mark.svg (restored
+  // from Erkan's channel picture on 3 December 2026; all rights are Erkan's). It is written out here because
+  // a tile is drawn as a picture that cannot ask for a second file. Never recoloured, cropped or rounded.
+  var MARK =
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900">' +
+    '<title>Market Athlete</title>' +
+    '<desc>Erkan&#39;s mark, restored as vector from Erkan&#39;s YouTube channel picture (2026-12-03). The mark and all rights are Erkan&#39;s.</desc>' +
+    '<defs><linearGradient id="gCyan" gradientUnits="userSpaceOnUse" x1="-9.76" y1="19.57" x2="-214.47" y2="430.15"><stop offset="0" stop-color="#21e4cc"/><stop offset="0.5" stop-color="#3cb5e0"/><stop offset="1" stop-color="#5276d0"/></linearGradient><linearGradient id="gRedL" gradientUnits="userSpaceOnUse" x1="-78.28" y1="292.13" x2="-123.14" y2="459.55"><stop offset="0" stop-color="#e04f5e"/><stop offset="0.5" stop-color="#d22f43"/><stop offset="1" stop-color="#b32038"/></linearGradient><linearGradient id="gTeal" gradientUnits="userSpaceOnUse" x1="-50.5" y1="29.15" x2="-85.49" y2="49.36"><stop offset="0" stop-color="#3b6e8b"/></linearGradient><linearGradient id="gRedR" gradientUnits="userSpaceOnUse" x1="-19.58" y1="39.28" x2="-154.64" y2="310.16"><stop offset="0" stop-color="#f35e6c"/><stop offset="0.5" stop-color="#d43345"/><stop offset="1" stop-color="#ae2638"/></linearGradient><linearGradient id="gRingOuter" gradientUnits="userSpaceOnUse" x1="0" y1="132.5" x2="0" y2="770.5"><stop offset="0" stop-color="#44a0c2"/><stop offset="0.5" stop-color="#3bb0db"/><stop offset="1" stop-color="#38afda"/></linearGradient><linearGradient id="gRingLight" gradientUnits="userSpaceOnUse" x1="0" y1="147.5" x2="0" y2="732.5"><stop offset="0" stop-color="#d7ffff"/><stop offset="0.5" stop-color="#94dbf4"/><stop offset="1" stop-color="#70ceee"/></linearGradient><linearGradient id="gTick" gradientUnits="userSpaceOnUse" x1="18.29" y1="-68.25" x2="-196.65" y2="733.91"><stop offset="0" stop-color="#23e0cf"/><stop offset="0.33" stop-color="#32c1db"/><stop offset="0.67" stop-color="#4b9be0"/><stop offset="1" stop-color="#6484da"/></linearGradient><clipPath id="cO"><path d="M107.03 451.47a319.23 319.23 0 1 0 638.46 0a319.23 319.23 0 1 0 -638.46 0Z"/></clipPath><clipPath id="cI"><path d="M173.85 426.67a266.29 266.29 0 1 0 532.58 0a266.29 266.29 0 1 0 -532.58 0Z"/></clipPath><clipPath id="cIw"><path d="M192.85 426.67a247.29 247.29 0 1 0 494.58 0a247.29 247.29 0 1 0 -494.58 0Z"/></clipPath><clipPath id="cRing"><path clip-rule="evenodd" d="M107.03 451.47a319.23 319.23 0 1 0 638.46 0a319.23 319.23 0 1 0 -638.46 0ZM173.85 426.67a266.29 266.29 0 1 0 532.58 0a266.29 266.29 0 1 0 -532.58 0Z"/></clipPath><filter id="fSh" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.75"/></filter><path id="tick" d="M684.67 131.57L767.5 132.08L545.22 586.01C466.47 617.68 299.02 653.16 126.96 820.77C254.92 613 449.96 550.82 492.29 512.73Z"/></defs>' +
+    '<rect width="900" height="900" fill="#000000"/>' +
+    '<path clip-path="url(#cO)" fill="url(#gCyan)" d="M395.93 265.9L483.3 265.66L322.48 589.1L256.37 650.16L198.82 660.5Z"/>' +
+    '<path clip-path="url(#cI)" fill="url(#gTeal)" d="M223.68 400.07L307.39 395.17L184.42 640.5L93.74 640.5Z"/>' +
+    '<path clip-path="url(#cIw)" fill="url(#gRedL)" d="M223.68 400.07L307.39 395.17L184.42 640.5L93.74 640.5Z"/>' +
+    '<path fill="url(#gRedR)" d="M478.24 324.53L560.5 328.56L472.23 507.13L357.58 565.89Z"/>' +
+    '<path fill-rule="evenodd" fill="url(#gRingOuter)" d="M107.03 451.47a319.23 319.23 0 1 0 638.46 0a319.23 319.23 0 1 0 -638.46 0ZM141.39 439.73a292.41 292.41 0 1 0 584.82 0a292.41 292.41 0 1 0 -584.82 0Z"/>' +
+    '<path fill-rule="evenodd" fill="url(#gRingLight)" d="M141.39 439.73a292.41 292.41 0 1 0 584.82 0a292.41 292.41 0 1 0 -584.82 0ZM173.85 426.67a266.29 266.29 0 1 0 532.58 0a266.29 266.29 0 1 0 -532.58 0Z"/>' +
+    '<g clip-path="url(#cRing)"><use href="#tick" fill="#000" opacity="0.5" filter="url(#fSh)" transform="translate(10 7)"/></g>' +
+    '<use href="#tick" fill="url(#gTick)"/>' +
+    '</svg>';
+
+  // The tile for a person. Market Athlete, the name Erkan publishes under, gets Erkan's own mark. Anyone else
+  // without a GitHub picture gets the house's own small mark: a wall, a door standing open and the pilot
+  // light. No initials are guessed from a name.
+  function doorAvatar(initials, c1, c2, name) {
+    if (name === "Market Athlete") return MARK;
     return (
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">' +
       '<rect width="32" height="32" fill="#15120f"/>' +
@@ -84,7 +105,7 @@
     wedges: FLAME,
 
     // No Gravatar for anyone (no domain listed), and no personal email is ever hashed into a page.
-    avatar: { shape: "circle", roleDomains: [], svg: doorAvatar },
+    avatar: { shape: "square", roleDomains: [], svg: doorAvatar },
 
     // No donate page and no pledge: giving is Erkan's decision, and no helper supplies an address.
     essentials: { donate: false },
@@ -198,8 +219,8 @@
         text: "Choose how much moves, how large the text is, and whether you'd like more contrast for reading.",
       },
       people: {
-        text: "Every entry says who did the work. So far that is a friend in Erkan's community, with Alfred (Claude Code), an AI helper. When Erkan or anyone Erkan invites makes a change, they're credited the way they choose.",
-        fine: "Nobody's picture or email is used here: anyone without a GitHub picture gets the open door.",
+        text: "This home is Erkan's, who publishes as Market Athlete. Every entry says who did the work: so far that is a friend in Erkan's community, with Alfred (Claude Code), an AI helper. When Erkan or anyone Erkan invites makes a change, they're credited the way they choose.",
+        fine: "Nobody's photograph or email is used here. Erkan's tile is Erkan's own mark, and anyone else without a GitHub picture gets the open door.",
       },
     },
     guideFinale: "You've seen every part. Come in.",
