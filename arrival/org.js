@@ -22,15 +22,15 @@
   // Shades of the house's vermilion: the guide's progress mark, one per step.
   var FLAME = ["#d63c1a", "#a32e14", "#ff7752", "#ffb399", "#bc3517", "#ff9576", "#ea5a36", "#792210"];
 
-  // Erkan's mark, on its black square: the same drawing as the house's public/assets/erkan/mark.svg (restored
-  // from Erkan's channel picture on 3 December 2026; all rights are Erkan's). It is written out here because
-  // a tile is drawn as a picture that cannot ask for a second file. Never recoloured, cropped or rounded.
+  // Erkan's mark with a clear ground: the same drawing as the house's public/assets/erkan/mark-clear.svg (the
+  // mark restored from Erkan's channel picture on 3 December 2026, its black square taken away on 8 December
+  // 2026; all rights are Erkan's). It is written out here because a tile is drawn as a picture that cannot ask
+  // for a second file. Never recoloured, cropped or rounded.
   var MARK =
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900">' +
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="71.99 110.89 730.55 730.55" width="1024" height="1024">' +
     '<title>Market Athlete</title>' +
-    '<desc>Erkan&#39;s mark, restored as vector from Erkan&#39;s YouTube channel picture (2026-12-03). The mark and all rights are Erkan&#39;s.</desc>' +
+    '<desc>Erkan&#39;s mark with its black square taken away, so it sits on any ground: the shapes and colours of logo/market-athlete-mark.svg unchanged, framed closer to the mark (2026-12-08). The mark and all rights are Erkan&#39;s.</desc>' +
     '<defs><linearGradient id="gCyan" gradientUnits="userSpaceOnUse" x1="-9.76" y1="19.57" x2="-214.47" y2="430.15"><stop offset="0" stop-color="#21e4cc"/><stop offset="0.5" stop-color="#3cb5e0"/><stop offset="1" stop-color="#5276d0"/></linearGradient><linearGradient id="gRedL" gradientUnits="userSpaceOnUse" x1="-78.28" y1="292.13" x2="-123.14" y2="459.55"><stop offset="0" stop-color="#e04f5e"/><stop offset="0.5" stop-color="#d22f43"/><stop offset="1" stop-color="#b32038"/></linearGradient><linearGradient id="gTeal" gradientUnits="userSpaceOnUse" x1="-50.5" y1="29.15" x2="-85.49" y2="49.36"><stop offset="0" stop-color="#3b6e8b"/></linearGradient><linearGradient id="gRedR" gradientUnits="userSpaceOnUse" x1="-19.58" y1="39.28" x2="-154.64" y2="310.16"><stop offset="0" stop-color="#f35e6c"/><stop offset="0.5" stop-color="#d43345"/><stop offset="1" stop-color="#ae2638"/></linearGradient><linearGradient id="gRingOuter" gradientUnits="userSpaceOnUse" x1="0" y1="132.5" x2="0" y2="770.5"><stop offset="0" stop-color="#44a0c2"/><stop offset="0.5" stop-color="#3bb0db"/><stop offset="1" stop-color="#38afda"/></linearGradient><linearGradient id="gRingLight" gradientUnits="userSpaceOnUse" x1="0" y1="147.5" x2="0" y2="732.5"><stop offset="0" stop-color="#d7ffff"/><stop offset="0.5" stop-color="#94dbf4"/><stop offset="1" stop-color="#70ceee"/></linearGradient><linearGradient id="gTick" gradientUnits="userSpaceOnUse" x1="18.29" y1="-68.25" x2="-196.65" y2="733.91"><stop offset="0" stop-color="#23e0cf"/><stop offset="0.33" stop-color="#32c1db"/><stop offset="0.67" stop-color="#4b9be0"/><stop offset="1" stop-color="#6484da"/></linearGradient><clipPath id="cO"><path d="M107.03 451.47a319.23 319.23 0 1 0 638.46 0a319.23 319.23 0 1 0 -638.46 0Z"/></clipPath><clipPath id="cI"><path d="M173.85 426.67a266.29 266.29 0 1 0 532.58 0a266.29 266.29 0 1 0 -532.58 0Z"/></clipPath><clipPath id="cIw"><path d="M192.85 426.67a247.29 247.29 0 1 0 494.58 0a247.29 247.29 0 1 0 -494.58 0Z"/></clipPath><clipPath id="cRing"><path clip-rule="evenodd" d="M107.03 451.47a319.23 319.23 0 1 0 638.46 0a319.23 319.23 0 1 0 -638.46 0ZM173.85 426.67a266.29 266.29 0 1 0 532.58 0a266.29 266.29 0 1 0 -532.58 0Z"/></clipPath><filter id="fSh" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.75"/></filter><path id="tick" d="M684.67 131.57L767.5 132.08L545.22 586.01C466.47 617.68 299.02 653.16 126.96 820.77C254.92 613 449.96 550.82 492.29 512.73Z"/></defs>' +
-    '<rect width="900" height="900" fill="#000000"/>' +
     '<path clip-path="url(#cO)" fill="url(#gCyan)" d="M395.93 265.9L483.3 265.66L322.48 589.1L256.37 650.16L198.82 660.5Z"/>' +
     '<path clip-path="url(#cI)" fill="url(#gTeal)" d="M223.68 400.07L307.39 395.17L184.42 640.5L93.74 640.5Z"/>' +
     '<path clip-path="url(#cIw)" fill="url(#gRedL)" d="M223.68 400.07L307.39 395.17L184.42 640.5L93.74 640.5Z"/>' +
@@ -41,11 +41,19 @@
     '<use href="#tick" fill="url(#gTick)"/>' +
     '</svg>';
 
-  // The tile for a person. Market Athlete, the name Erkan publishes under, gets Erkan's own mark. Anyone else
-  // without a GitHub picture gets the house's own small mark: a wall, a door standing open and the pilot
-  // light. No initials are guessed from a name.
+  // Christopher's GitHub profile picture, small: the same picture as assets/people/christopher.jpg, which the
+  // People section on the porch shows (fetched once from github.com/drasticstatic.png on 12 December 2026, and
+  // used at his own word of that day; PROVENANCE.md). It is written out here for the kit's small lists, for the
+  // same reason as the mark. Nothing is ever asked of GitHub when a page is opened.
+  var CHRISTOPHER =
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72"><image width="72" height="72" href="data:image/jpeg;base64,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"/></svg>';
+
+  // The tile for a person. Market Athlete, the name Erkan publishes under, gets Erkan's own mark, with a clear
+  // ground. Christopher gets his own picture. Anyone else without a picture gets the house's own small mark: a
+  // wall, a door standing open and the pilot light. No initials are guessed from a name.
   function doorAvatar(initials, c1, c2, name) {
     if (name === "Market Athlete") return MARK;
+    if (name === "Christopher") return CHRISTOPHER;
     return (
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">' +
       '<rect width="32" height="32" fill="#15120f"/>' +
@@ -54,6 +62,50 @@
       '<circle cx="21.5" cy="23" r="2.4" fill="#3bc0df"/></svg>'
     );
   }
+
+  /*
+   * The house and this record share one address, and so one storage. Two things follow.
+   *
+   * 1. The light. The house keeps the scheme a visitor chose under "marketathlete-scheme" ("asia" or
+   *    "newyork"). These pages arrive in that light, but they do not take it as a choice made here: someone
+   *    who has seen the house's welcome is still shown this record's own, "Choose how you arrive", on a first
+   *    visit here, with the house's light already picked. Nothing of the house's is written or removed.
+   * 2. "Not to remember". If the visitor asked the house not to remember (its answer is kept under
+   *    "marketathlete-remember"), or the browser sends the Global Privacy Control signal, then at the start of
+   *    each new visit here what these pages kept is cleared, so the welcome is offered again, once a visit. The
+   *    kit itself does not read the answer: it keeps its two items from one visit until the start of the next
+   *    (here, or in the house, which clears them too).
+   *    A visit that is already under way is told from what the browser itself knows: this page was reloaded or
+   *    come back to, or an earlier page in this tab (or the page that led here) was one of these pages.
+   */
+  var KEY = "marketathlete-astrolog";
+  var houseLight = null;
+  try {
+    var asked = localStorage.getItem("marketathlete-remember") === "no" || navigator.globalPrivacyControl === true;
+    if (asked) {
+      var under = false;
+      try {
+        var nav = performance.getEntriesByType("navigation")[0];
+        if (nav && (nav.type === "reload" || nav.type === "back_forward")) under = true;
+        var mine = function (u) { return new URL(u, location.href).origin === location.origin && new URL(u, location.href).pathname.indexOf(LOG + "/") === 0; };
+        var g = window.navigation;
+        if (!under && g && g.entries) {
+          var e = g.entries(), c = g.currentEntry ? g.currentEntry.index : e.length - 1;
+          for (var i = 0; i < c; i++) if (mine(e[i].url)) under = true;
+        }
+        if (!under && document.referrer && mine(document.referrer)) under = true;
+      } catch (x) {}
+      if (!under) {
+        for (var j = localStorage.length - 1; j >= 0; j--) {
+          var k = localStorage.key(j);
+          if (k && k.indexOf(KEY) === 0) localStorage.removeItem(k);
+        }
+      }
+    } else {
+      var v = localStorage.getItem("marketathlete-scheme");
+      if (v === "asia" || v === "newyork") houseLight = v;
+    }
+  } catch (x) {}
 
   window.ARRIVAL = {
     org: {
@@ -72,17 +124,16 @@
       welcomePlaceholder: "Kept for Erkan: a few words of welcome, in Erkan's own words.",
     },
 
-    // The house keeps the scheme a visitor chose under "marketathlete-scheme" ("asia" or "newyork"),
-    // on this same origin. Reading it once means a visitor who chose New York there arrives in New
-    // York here. Nothing of the house's is written or removed.
-    storage: { key: "marketathlete-astrolog", legacy: { light: "marketathlete-scheme" } },
+    // What these pages keep is kept under their own name. The house's light is read above, as the light
+    // these pages arrive in; it is not taken as a choice made here (see the note above KEY).
+    storage: { key: KEY },
 
     // The house's two schemes, named for two sessions of the trading day.
     modes: [
       { id: "asia", name: "Asia", note: "Night: chalk on iron. The first scheme for everyone.", swatch: ["#15120f", "#ff7752"], dark: true },
       { id: "newyork", name: "New York", note: "Morning: graphite on steel.", swatch: ["#e7eaec", "#a32e14"], calm: true },
     ],
-    defaultMode: "asia",
+    defaultMode: houseLight || "asia",
 
     // Reading mode: one tap for New York, nothing moving, more contrast and a comfortable line length.
     reading: { light: "newyork" },
@@ -219,8 +270,8 @@
         text: "Choose how much moves, how large the text is, and whether you'd like more contrast for reading.",
       },
       people: {
-        text: "This home is Erkan's, who publishes as Market Athlete. Every entry says who did the work: so far that is a friend in Erkan's community, with Alfred (Claude Code), an AI helper. When Erkan or anyone Erkan invites makes a change, they're credited the way they choose.",
-        fine: "Nobody's photograph or email is used here. Erkan's tile is Erkan's own mark, and anyone else without a GitHub picture gets the open door.",
+        text: "This home is Erkan's, who publishes as Market Athlete. Every entry says who did the work: so far that is Christopher, a friend in Erkan's community, with Alfred (Claude Code), an AI helper. When Erkan or anyone Erkan invites makes a change, they're credited the way they choose.",
+        fine: "No email is used here, and nothing is asked of another site. Erkan's tile is Erkan's own mark. Christopher's is his GitHub profile picture, kept with these pages. Anyone without a picture gets the open door.",
       },
     },
     guideFinale: "You've seen every part. Come in.",
