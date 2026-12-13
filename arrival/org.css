@@ -84,8 +84,8 @@ pre {
 :root {
   --arr-radius: 3px;
   --arr-lift: none;
-  /* A person's tile is a square with square corners, the way the plan draws a room. Never a disc: a circle
-     would cut the tip off the tick in Erkan's mark. */
+  /* A tile the kit draws is a square with square corners, the way the plan draws a room (the open door).
+     The two people's own tiles are laid in at the end of this file: round, and lit by night. */
   --arr-avatar-radius: 0;
 }
 .arr-card-ink {
@@ -132,4 +132,62 @@ pre {
 .arr-opt:has(:focus-visible),
 .arr-switch > :focus-visible + .arr-switch-track {
   outline-color: var(--pilot);
+}
+
+/* ── the two people's tiles, lit like the house's small marks ────────────────────────────────
+   Christopher, 12 December 2026: Erkan's tile is Erkan's mark with a clear ground, and "instead of mine being a
+   square his site needs maybe the neon light look on both". So wherever a page shows either of them (the People
+   section on the porch, the credit under each entry, the welcome guide, search), the tile is a picture kept with
+   these pages (PROVENANCE.md), lit the way the house lights its small marks (.mark .mark-glow there): by night
+   (Asia) a soft copy of the same picture lies under the sharp one, so each glows in its own colours; by morning
+   (New York) both hang unlit. The light is still: nothing flickers or moves. It is the one blur on these pages.
+   Both are round, the same size: Erkan's mark is its own ring, laid whole and never cut to a disc (a circle would
+   take the tip off the tick), and Christopher's picture is a disc. The kit's own picture is hidden, and the two
+   layers are drawn here, the soft one first (::before) and the sharp one over it (::after), so both show on the
+   first paint, before the kit has started. --glow (how far the light spreads) follows the tile's size. */
+arrival-avatar[name="Market Athlete"],
+arrival-avatar[name="Christopher"] {
+  --glow: calc(var(--arr-avatar, 32px) / 14);
+  position: relative;
+}
+arrival-avatar[name="Market Athlete"]:not(:defined),
+arrival-avatar[name="Christopher"]:not(:defined) {
+  background: none;
+}
+arrival-avatar[name="Market Athlete"] .arr-avatar-img,
+arrival-avatar[name="Christopher"] .arr-avatar-img {
+  opacity: 0;
+}
+arrival-avatar[name="Market Athlete"]::before,
+arrival-avatar[name="Market Athlete"]::after,
+arrival-avatar[name="Christopher"]::before,
+arrival-avatar[name="Christopher"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+arrival-avatar[name="Market Athlete"]::before,
+arrival-avatar[name="Market Athlete"]::after {
+  background: url("../assets/people/market-athlete-mark-clear.svg") center / contain no-repeat;
+}
+arrival-avatar[name="Christopher"]::before,
+arrival-avatar[name="Christopher"]::after {
+  border-radius: 50%;
+  background: url("../assets/people/christopher.jpg") center / cover no-repeat;
+}
+arrival-avatar[name="Market Athlete"]::before,
+arrival-avatar[name="Christopher"]::before {
+  filter: blur(var(--glow)) brightness(1.25) saturate(1.35);
+  opacity: 0.9;
+}
+[data-theme="newyork"] arrival-avatar[name="Market Athlete"]::before,
+[data-theme="newyork"] arrival-avatar[name="Christopher"]::before {
+  display: none;
+}
+@media print {
+  arrival-avatar[name="Market Athlete"]::before,
+  arrival-avatar[name="Christopher"]::before {
+    display: none;
+  }
 }

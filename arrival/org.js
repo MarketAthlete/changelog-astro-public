@@ -51,6 +51,8 @@
   // The tile for a person. Market Athlete, the name Erkan publishes under, gets Erkan's own mark, with a clear
   // ground. Christopher gets his own picture. Anyone else without a picture gets the house's own small mark: a
   // wall, a door standing open and the pilot light. No initials are guessed from a name.
+  // Since 12 December 2026 org.css lays the two people's tiles in from the files kept with these pages, round and
+  // lit by night, and hides the picture drawn here; the two drawings stay as the kit's fallback.
   function doorAvatar(initials, c1, c2, name) {
     if (name === "Market Athlete") return MARK;
     if (name === "Christopher") return CHRISTOPHER;
